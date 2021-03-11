@@ -38,8 +38,6 @@ After applying DIMA the suggested algorithm and the respective imputation are sa
 
 ## Implementation
 
-[[Images/DIMAcode.pdf]]
-
 ## Package installation
 
 DIMA performs imputation via Rlink and all R packages used for imputation have to be installed beforehand:
