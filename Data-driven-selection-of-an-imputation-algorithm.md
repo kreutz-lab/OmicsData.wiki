@@ -37,6 +37,7 @@ After applying DIMA the suggested algorithm and the respective imputation are sa
 `data = get(O,'data');`
 
 ## Implementation
+[[Images/DIMAcode.png]]
 
 ## Package installation
 
