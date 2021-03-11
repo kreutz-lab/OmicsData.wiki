@@ -36,6 +36,9 @@ After applying DIMA the suggested algorithm and the respective imputation are sa
 
 `data = get(O,'data');`
 
+## Implementation
+[[Images/DIMAcode.png]]
+
 ## Package installation
 
 DIMA performs imputation via Rlink and all R packages used for imputation have to be installed beforehand:
