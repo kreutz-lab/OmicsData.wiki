@@ -4,14 +4,6 @@ Janine Egert, Bettina Warscheid, and Clemens Kreutz. *DIMA: Data-driven selectio
 ## Short description
 Missing value imputation is a crucial and essential step in a proteomics analysis pipeline and downstream analyses are highly affected by this processing step. To facilitate the decision for a well-performing imputation method, a novel concept for data-driven recommendation of a high-performing imputation algorithm is presented. DIMA has the advantage that it combines the learning of the individual pattern of MVs in a given data set with the testing of many different imputation strategies to suggest the best-performing algorithm for the specific input data.
 
-## Method
-DIMA consists of five main steps:
-1. The pattern of missing values in the original data *O* is learned by logistic regression analysis.
-2. A reference data *R* with fewer MVs is constructed from the original data *O* to evaluate imputation performance on.
-3. To generate a pattern of missing data with a similar distribution as in the original data, the logistic regression model of step 1 is applied to the reference data *R*. Bernoulli trials are performed to simulate different patterns of MVs.
-4. Various imputation algorithms are applied to the reference data *R* with patterns of MVs and ranked by their root mean square error. The best-performing algorithm is defined by the lowest mean rank over all pattern simulations.
-5. The best-performing imputation algorithm of step 4 is recommended as imputation algorithm for the original data *O* and imputation of *O* is performed.
-
 ## Usage
 An OmicsData object is created by
 
@@ -36,25 +28,26 @@ After applying DIMA the suggested algorithm and the respective imputation are sa
 
 `data = get(O,'data');`
 
-## Implementation
-[[Images/DIMAcode.png | width=500px]]
-
 ## Package installation
 
 DIMA performs imputation via Rcall (https://github.com/kreutz-lab/Rcall) and all R packages applied have to be installed beforehand:
+```
+packages <- c('Rtools','R.matlab','amap','mice','norm','Amelia','Hmisc','imputeLCMD','missForest','softImpute','VIM','rrcovNA','missMDA','mi','DMwR','GMSimpute')
+for (i in 1:length(packages)){
+   install.packages(packages[i], dependencies=TRUE, repos='http://cran.rstudio.com/')
+}
+install.packages("BiocManager")
+BiocManager::install("pcaMethods")
+BiocManager::install("impute")
+install.packages("https://cran.r-project.org/src/contrib/Archive/imputation/imputation_1.3.tar.gz", repos=NULL, type='source')
+```
 
-`packages <-c('Rtools','R.matlab','amap','mice','norm','Amelia','Hmisc','imputeLCMD','missForest','softImpute','VIM','rrcovNA','missMDA','mi','DMwR','GMSimpute')`
 
-`for (i in 1:length(packages)){`
+## Implementation
+[[Images/DIMAcode.png | width=500px]]
 
-   `install.packages(packages[i], dependencies=TRUE, repos='http://cran.rstudio.com/')`
-
-`}`
-
-`install.packages("BiocManager")`
-
-`BiocManager::install("pcaMethods")`
-
-`BiocManager::install("impute")`
-
-`install.packages("https://cran.r-project.org/src/contrib/Archive/imputation/imputation_1.3.tar.gz", repos=NULL, type='source')`
+- The pattern of missing values in the original data *O* is learned by logistic regression analysis.
+- A reference data *R* with fewer MVs is constructed from the original data *O* to evaluate imputation performance on.
+- To generate a pattern of missing data with a similar distribution as in the original data, the logistic regression model of step 1 is applied to the reference data *R*. Bernoulli trials are performed to simulate different patterns of MVs.
+- Various imputation algorithms are applied to the reference data *R* with patterns of MVs and ranked by their root mean square error. The best-performing algorithm is defined by the lowest mean rank over all pattern simulations.
+- The best-performing imputation algorithm of step 4 is recommended as imputation algorithm for the original data *O* and imputation of *O* is performed.
