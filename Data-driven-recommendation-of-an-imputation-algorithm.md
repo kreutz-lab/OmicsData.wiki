@@ -20,10 +20,14 @@ An OmicsData object is created by
 where .txt, .xls, .xlsx, .csv and .mat files as well as a numeric input are accepted, e.g. the MaxQuant output tables can serve as file inputs here.
 
 A pre-processing step may be applied by
+
 `O = OmicsFilter(O,nacut,logflag,scaleflag);`
+
 In which features with a higher proportion of MVs than the $nacut$ threshold are removed. The flags $logflag$ and $scaleflag$ can be logical or string inputs defining if a log2 or log10 transformation and a median or mean normalization should be performed.
 DIMA is executed via
+
 `O = DIMA(O,[algorithms],[bio]);`
+
 Either the default imputation algorithms are used or they can be specified by the user. DIMA currently comprises 30 imputation algorithms from 12 R-packages.
 A fast version, which only runs the nine most frequently recommended algorithms based on 142 PRIDE data sets, is also implemented and available by setting algorithms= 'fast', but should be used with caution. The optional third input argument is a flag if additional biological information - if available in the input data file - should be taken into account. 
 After applying DIMA the suggested algorithm and the respective imputation are saved in the proteomics data object:
