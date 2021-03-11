@@ -1,30 +1,31 @@
 # DIMA
-
-Egert et al. (2020), *DIMA: Data-driven recommendation of an imputation algorithm*, unpublished
+Janine Egert, Bettina Warscheid, and Clemens Kreutz. *DIMA: Data-driven selection of a suitable imputation algorithm*. bioRxiv, 2020. doi: 10.1101/2020.10.13.323618.
 
 ## Short description
 Missing value imputation is a crucial and essential step in a proteomics analysis pipeline and downstream analyses are highly affected by this processing step. To facilitate the decision for a well-performing imputation method, a novel concept for data-driven recommendation of a high-performing imputation algorithm is presented. DIMA has the advantage that it combines the learning of the individual pattern of MVs in a given data set with the testing of many different imputation strategies to suggest the best-performing algorithm for the specific input data.
 
 ## Method
 DIMA consists of five main steps:
-1. The pattern of missing values in the original data *I* is learned by logistic regression analysis.
-2. A data matrix *K* is defined as a subset of the original data *I* without or only few MVs to generate a reference data set to evaluate imputation performance. *K* should contain at least 50 proteins.
-3. To generate a pattern of missing data with the same distribution as in the original dataset, the logistic regression model of step 1 is applied to the known data set *K*. Bernoulli trials are performed to simulate different patterns *S* of MVs. By default n=5 different patterns are generated.
-4. Various imputation algorithms are applied to the data subset *K* with patterns *S* of MVs and ranked by their root mean square error (RMSE). The best-performing algorithm is defined by the lowest mean rank over the simulated patterns *S* of MVs.
-5. The best-performing imputation algorithm of step 4 is recommended as imputation algorithm for the original data set *I* and imputation of *I* is performed.
+1. The pattern of missing values in the original data *O* is learned by logistic regression analysis.
+2. A reference data *R* with fewer MVs is constructed from the original data *O* to evaluate imputation performance on.
+3. To generate a pattern of missing data with a similar distribution as in the original data, the logistic regression model of step 1 is applied to the reference data *R*. Bernoulli trials are performed to simulate different patterns of MVs.
+4. Various imputation algorithms are applied to the reference data *R* with patterns of MVs and ranked by their root mean square error. The best-performing algorithm is defined by the lowest mean rank over all pattern simulations.
+5. The best-performing imputation algorithm of step 4 is recommended as imputation algorithm for the original data *O* and imputation of *O* is performed.
 
 ## Usage
 An OmicsData object is created by
 
 `O = OmicsData(file);`
 
-where .xls, .txt and .mat files as well as a numeric input are accepted, e.g. the MaxQuant output tables can serve as file inputs here.
+where .txt, .xls, .xlsx, .csv and .mat files as well as a numeric input are accepted, e.g. the MaxQuant output tables can serve as file inputs here.
+
+A pre-processing step may be applied by
+`O = OmicsFilter(O,nacut,logflag,scaleflag);`
+In which features with a higher proportion of MVs than the $nacut$ threshold are removed. The flags $logflag$ and $scaleflag$ can be logical or string inputs defining if a log2 or log10 transformation and a median or mean normalization should be performed.
 DIMA is executed via
-
 `O = DIMA(O,[algorithms],[bio]);`
-
-Either the default imputation algorithms are used or they can be specified by the user. DIMA currently comprises 30 imputation algorithms from 13 R-packages.
-A fast version, which only runs the ten most frequently recommended algorithms based on 167 PRIDE data sets, is also implemented and available by setting algorithms= 'fast', but should be used with caution. The optional third input argument is a flag if additional biological information - if available in the input data file - should be taken into account. 
+Either the default imputation algorithms are used or they can be specified by the user. DIMA currently comprises 30 imputation algorithms from 12 R-packages.
+A fast version, which only runs the nine most frequently recommended algorithms based on 142 PRIDE data sets, is also implemented and available by setting algorithms= 'fast', but should be used with caution. The optional third input argument is a flag if additional biological information - if available in the input data file - should be taken into account. 
 After applying DIMA the suggested algorithm and the respective imputation are saved in the proteomics data object:
 
 `algorithm = get(O,'DIMA');`
