@@ -28,6 +28,15 @@ After applying DIMA the suggested algorithm and the respective imputation are sa
 
 `data = get(O,'data');`
 
+## Example
+```
+OmicsInit
+O = OmicsData('proteinGroups.txt');
+O = OmicsFilter(O,0.8,'log2');
+O = DIMA(O);
+```
+Performing this example produces the file 'proteinGroups_Imp.txt' with most information from the original file 'proteinGroups.txt' but with the imputed intensities.
+
 ## Package installation
 
 DIMA performs imputation via Rcall (https://github.com/kreutz-lab/Rcall) and all R packages applied have to be installed beforehand:
